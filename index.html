@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일월서재 | 무료 사주 원국 · 정통 만세력</title>
+    <meta name="description" content="입춘과 24절기 절입 시각까지 반영한 만세력으로 사주 원국(四柱)과 오행 균형을 무료로 확인하세요. 일월서재.">
+    <!-- Tailwind CSS (CDN: 화면 구성용 스타일. 빌드 CSS로 바꿔 배포하면 더 빠릅니다) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (버전 고정) -->
+    <script src="https://unpkg.com/lucide@1.90.0/dist/umd/lucide.min.js"></script>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #0b0d13; color: #f3f4f6; overflow-x: hidden; }
+        .font-serif-kr { font-family: 'Noto Serif KR', serif; }
+        .gold-gradient-text { background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .gold-btn { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.28); transition: all 0.25s ease; }
+        .gold-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(245, 158, 11, 0.45); }
+        .glass-card { background: rgba(23, 27, 38, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08); }
+        .pillar-cell { background: rgba(2, 4, 8, 0.65); }
+        .paper-note { background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.22); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #11131a; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+        summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="border-b border-gray-800 bg-[#0b0d13]">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-orange-600 flex items-center justify-center text-gray-950 font-black text-lg shadow-lg font-serif-kr">月</div>
+                <div>
+                    <span class="font-bold text-base sm:text-lg tracking-tight text-white font-serif-kr">일월서재</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">정통 만세력 사주 리포트</span>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/ilwol_seojae" target="_blank" rel="noopener"
+               class="text-xs sm:text-sm text-gray-400 hover:text-amber-400 flex items-center gap-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>@ilwol_seojae</span>
+            </a>
+        </div>
+    </header>
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <main id="customerView" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-10">
+
+        <!-- ============ STEP 1: 입력 ============ -->
+        <section id="step1InputSection" class="space-y-8">
+            <div class="text-center space-y-3">
+                <p class="text-amber-400 text-xs sm:text-sm font-bold tracking-widest uppercase">입춘 · 24절기 절입 시각 기준 만세력</p>
+                <h1 class="font-serif-kr text-2xl sm:text-4xl font-bold text-white leading-snug">
+                    내 사주 여덟 글자를<br>
+                    <span class="gold-gradient-text">제대로 읽습니다</span>
+                </h1>
+                <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">
+                    절입 시각까지 반영한 만세력으로 사주 원국과 오행 균형을 무료로 확인하세요.
+                    회원가입 없이 바로 계산되며, 입력한 정보는 서버로 전송되지 않습니다.
+                </p>
+            </div>
+
+            <!-- 풀이 스타일 -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm sm:text-base font-bold text-gray-200 flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-amber-500 text-gray-950 text-xs font-extrabold flex items-center justify-center">1</span>
+                        풀이 스타일 선택
+                    </h2>
+                    <span class="text-xs text-gray-400">같은 원국도 보는 눈에 따라 다르게 읽힙니다</span>
+                </div>
+                <div id="personaGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <!-- 생년월일 입력 -->
+            <div class="glass-card rounded-2xl p-5 sm:p-8 shadow-2xl">
+                <h2 class="text-sm sm:text-base font-bold text-gray-200 flex items-center gap-2 mb-5">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-gray-950 text-xs font-extrabold flex items-center justify-center">2</span>
+                    생년월일과 태어난 시
+                </h2>
+
+                <form id="sajuInputForm" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="userName" class="block text-xs font-semibold text-gray-400 mb-1.5">이름 (또는 닉네임)</label>
+                            <input type="text" id="userName" required maxlength="20" placeholder="예: 김지민"
+                                class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:outline-none focus:border-amber-500 text-sm">
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold text-gray-400 mb-1.5">성별</span>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="userGender" value="여성" checked class="peer sr-only">
+                                    <div class="py-3 text-center rounded-xl border border-gray-700 bg-gray-900/90 text-sm font-medium text-gray-400 peer-checked:border-amber-500 peer-checked:bg-amber-500/15 peer-checked:text-amber-300 transition">여성 (坤命)</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="userGender" value="남성" class="peer sr-only">
+                                    <div class="py-3 text-center rounded-xl border border-gray-700 bg-gray-900/90 text-sm font-medium text-gray-400 peer-checked:border-amber-500 peer-checked:bg-amber-500/15 peer-checked:text-amber-300 transition">남성 (乾命)</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="userBirthDate" class="block text-xs font-semibold text-gray-400 mb-1.5">생년월일 (양력)</label>
+                            <input type="date" id="userBirthDate" required min="1900-01-01" max="2100-12-31"
+                                class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:outline-none focus:border-amber-500 text-sm">
+                            <p class="text-[11px] text-gray-500 mt-1.5">양력(그레고리력) 기준입니다. 음력 생일은 양력으로 바꿔 입력해 주세요.</p>
+                        </div>
+                        <div>
+                            <label for="userBirthTime" class="block text-xs font-semibold text-gray-400 mb-1.5">태어난 시 (12시진)</label>
+                            <select id="userBirthTime" class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:outline-none focus:border-amber-500 text-sm">
+                                <option value="unknown" selected>시각을 모름 (삼주로 계산)</option>
+                                <option value="0">자시 (23:30 ~ 01:29)</option>
+                                <option value="1">축시 (01:30 ~ 03:29)</option>
+                                <option value="2">인시 (03:30 ~ 05:29)</option>
+                                <option value="3">묘시 (05:30 ~ 07:29)</option>
+                                <option value="4">진시 (07:30 ~ 09:29)</option>
+                                <option value="5">사시 (09:30 ~ 11:29)</option>
+                                <option value="6">오시 (11:30 ~ 13:29)</option>
+                                <option value="7">미시 (13:30 ~ 15:29)</option>
+                                <option value="8">신시 (15:30 ~ 17:29)</option>
+                                <option value="9">유시 (17:30 ~ 19:29)</option>
+                                <option value="10">술시 (19:30 ~ 21:29)</option>
+                                <option value="11">해시 (21:30 ~ 23:29)</option>
+                            </select>
+                            <p class="text-[11px] text-gray-500 mt-1.5">시각을 모르면 시주 없이 여섯 글자로 봅니다.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="userConcern" class="block text-xs font-semibold text-gray-400 mb-1.5">가장 궁금한 것 (선택)</label>
+                        <input type="text" id="userConcern" maxlength="60" placeholder="예: 올해 하반기 이직운과 재물 흐름이 궁금합니다."
+                            class="w-full px-4 py-3 rounded-xl bg-gray-900/90 border border-gray-700 text-white focus:outline-none focus:border-amber-500 text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl gold-btn text-gray-950 font-extrabold text-base sm:text-lg flex items-center justify-center gap-2">
+                        <span>무료로 사주 원국 보기</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                    <p class="text-center text-xs text-gray-500">
+                        이름·생년월일·시각은 이 브라우저에서만 계산되며 서버에 저장되지 않습니다.
+                    </p>
+                </form>
+            </div>
+
+            <details class="glass-card rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-gray-400">
+                <summary class="cursor-pointer font-semibold text-gray-300 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-400"></i>
+                    <span>만세력 계산 기준 안내</span>
+                </summary>
+                <ul class="mt-3 space-y-1.5 leading-relaxed list-disc pl-5">
+                    <li>년주는 1월 1일이 아니라 <b>입춘 절입 시각</b>에 바뀝니다. 1~2월 초생은 이에 따라 전년도 간지로 계산됩니다.</li>
+                    <li>월주는 달력의 1일이 아니라 <b>12절(소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설)의 절입 시각</b>에 바뀝니다.</li>
+                    <li>절입 시각은 <b>한국 표준시(KST)</b> 기준 절기표(1895~2105년)를 내장해 계산합니다. 한국천문연구원(KASI) 달력자료의 24절기 시각과 분 단위로 대조해 1분 이내 차이를 확인했습니다.</li>
+                    <li>시각을 모를 때는 시주를 만들지 않고 <b>삼주(3주·6글자) 기준</b>으로 오행을 셉니다.</li>
+                    <li>시진은 각 시진의 가운데 시각(예: 진시 08:30)으로 계산합니다. 자시(23:30~01:29)는 그날 일주를 그대로 쓰는 조자시설입니다.</li>
+                    <li>진태양시(출생지 경도) 보정과 1948~1960·1987~1988년 서머타임은 반영하지 않습니다.</li>
+                </ul>
+            </details>
+        </section>
+
+        <!-- ============ STEP 2: 무료 결과 + 리포트 신청 ============ -->
+        <section id="step2PreviewSection" class="hidden space-y-6">
+            <button id="backBtn" class="text-xs sm:text-sm text-gray-400 hover:text-amber-400 flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>생년월일 다시 입력하기</span>
+            </button>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-8 border-amber-500/30">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-gray-800">
+                    <div>
+                        <span id="previewPersonaBadge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 mb-2"></span>
+                        <h2 class="font-serif-kr text-xl sm:text-2xl font-bold text-white">
+                            <span id="previewUserName" class="text-amber-400"></span>님의 사주 원국(四柱原局)
+                        </h2>
+                        <p id="previewUserMeta" class="text-xs sm:text-sm text-gray-400 mt-1"></p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-400 block">타고난 일주(日柱)</span>
+                        <span id="previewIljuBadge" class="font-serif-kr text-xl sm:text-2xl font-black text-amber-400"></span>
+                    </div>
+                </div>
+
+                <div class="my-6">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">만세력 사주 팔자표</h3>
+                    <div id="fourPillarsGrid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center"></div>
+                    <p id="pillarNote" class="text-[11px] text-gray-500 mt-2 text-right"></p>
+                </div>
+
+                <div id="termBasis" class="paper-note rounded-xl p-3.5 sm:p-4 text-[11px] sm:text-xs text-amber-200/90 leading-relaxed space-y-1"></div>
+
+                <div class="my-6 p-4 sm:p-5 rounded-xl bg-gray-900/80 border border-gray-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-gray-200">오행(木·火·土·金·水) 균형</h3>
+                        <span id="dominantOhaengText" class="text-xs font-semibold text-amber-400"></span>
+                    </div>
+                    <div id="ohaengBars" class="space-y-2.5"></div>
+                    <p id="ohaengBasisNote" class="text-[11px] text-gray-500 mt-3"></p>
+                </div>
+            </div>
+
+            <!-- 무료 풀이 -->
+            <div class="glass-card rounded-2xl p-5 sm:p-8 space-y-5">
+                <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>[무료] <span id="previewPersonaNameTitle"></span>의 기본 풀이</span>
+                </div>
+                <p id="freeHookSummary" class="text-sm sm:text-base text-gray-200 leading-relaxed"></p>
+                <div id="freeReadingCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                    기본 풀이는 원국 여덟 글자(또는 여섯 글자)와 오행 분포에서 바로 읽어낸 요약입니다.
+                    풀이 스타일에 따라 문장이 달라지고, 계산 결과는 같습니다.
+                </p>
+            </div>
+
+            <!-- 리포트 신청 -->
+            <div id="reportOrderSection" class="rounded-2xl border border-amber-500/40 bg-[#121520] p-5 sm:p-8 space-y-5">
+                <div class="space-y-1.5">
+                    <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">유료 리포트</span>
+                    <h3 class="font-serif-kr text-xl sm:text-2xl font-bold text-white">일월서재 37쪽 정밀 사주 리포트 신청</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                        여기까지는 무료입니다. 37쪽 리포트에서는 이 원국을 바탕으로 대운·세운의 흐름과
+                        재물·일·인연 같은 주제별 풀이를 이름과 고민에 맞춰 정리해 PDF로 보내드립니다.
+                    </p>
+                </div>
+
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-gray-300">
+                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>원국·오행·십성 상세 해석</span></li>
+                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>대운·세운 흐름과 시기별 조언</span></li>
+                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>재물·일·인연·건강 주제별 풀이</span></li>
+                    <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span>지금 해도 되는 일과 미룰 일</span></li>
+                </ul>
+
+                <div class="rounded-xl bg-gray-950/70 border border-gray-800 p-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    <b class="text-gray-100">신청 방법</b><br>
+                    ① 아래 <b>원국 정보 복사</b>를 눌러 정보를 복사합니다.<br>
+                    ② 인스타그램 <b>@ilwol_seojae</b> DM 또는 <b>seongho0022@gmail.com</b>으로 붙여넣어 보내 주세요.<br>
+                    ③ 상담 가능 여부와 금액을 안내드리고, 확인 후 3~5일 안에 PDF를 보내드립니다.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <a href="https://www.instagram.com/ilwol_seojae" target="_blank" rel="noopener"
+                       class="py-3.5 rounded-xl gold-btn text-gray-950 font-extrabold text-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+                        <span>인스타 DM 보내기</span>
+                    </a>
+                    <a id="mailOrderBtn" href="mailto:seongho0022@gmail.com" target="_blank" rel="noopener"
+                       class="py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-100 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
+                        <span>이메일로 신청</span>
+                    </a>
+                    <button type="button" id="copyOrderBtn"
+                       class="py-3.5 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-100 font-bold text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
+                        <span>원국 정보 복사</span>
+                    </button>
+                </div>
+                <div id="orderTextWrap" class="hidden space-y-2">
+                    <p class="text-[11px] text-amber-200">아래 글자를 길게 눌러(또는 전체 선택 후 복사) 인스타 DM·메일에 붙여넣어 주세요.</p>
+                    <textarea id="orderTextArea" readonly rows="7"
+                        class="w-full px-3 py-2.5 rounded-xl bg-gray-950 border border-gray-700 text-[11px] sm:text-xs text-gray-200 leading-relaxed"></textarea>
+                </div>
+                <p class="text-[11px] text-gray-500 leading-relaxed">
+                    리포트 금액과 환불 규정은 신청 시 함께 안내드립니다. 결제 전에 내용과 금액을 확인하실 수 있습니다.
+                </p>
+                <!-- 크몽 상품이 열리면 아래 버튼의 hidden 클래스를 지우면 됩니다. (href는 일월서재 크몽 프로필) -->
+                <a id="kmongOrderBtn" href="https://kmong.com/@일월서재" target="_blank" rel="noopener" class="hidden py-3.5 rounded-xl bg-[#ffd400] text-gray-950 font-extrabold text-sm items-center justify-center gap-2">
+                    <span>크몽에서 신청하기</span>
+                </a>
+            </div>
+
+            <div class="text-[11px] sm:text-xs text-gray-500 leading-relaxed space-y-1.5 px-1">
+                <p>· 이 사주의 여덟 글자는 입력하신 양력 생년월일과 시진, 절입 시각(한국 표준시)으로 계산한 결과입니다.</p>
+                <p>· 사주 풀이는 전통 명리학에 근거한 참고 자료이며, 미래를 확정하는 예언이나 의학·투자 판단의 근거가 아닙니다.</p>
+                <p>· 입력한 정보는 서버로 전송되지 않고 이 화면에서만 계산되며, 새로고침하면 사라집니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-800/80 bg-[#080a0f] py-6 px-4 mt-12">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-500">
+            <div class="space-y-1">
+                <div><span class="font-bold text-gray-300">일월서재</span> — 만세력으로 읽는 개인 사주 리포트</div>
+                <div>문의 <a href="mailto:seongho0022@gmail.com" class="text-gray-400 hover:text-amber-400">seongho0022@gmail.com</a> · 인스타그램 <a href="https://www.instagram.com/ilwol_seojae" target="_blank" rel="noopener" class="text-gray-400 hover:text-amber-400">@ilwol_seojae</a></div>
+            </div>
+            <div class="px-3 py-1.5 rounded-full bg-gray-900 border border-gray-800 text-gray-400 text-[11px]">
+                입력 정보 서버 미저장 · 절입 시각 KST 기준
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== 만세력 엔진 ===== -->
+    <script>
+/* ==== MANSERYEOK ENGINE START ==== */
+/* ==========================================================================
+   일월서재 만세력 엔진 (순수 JS · DOM 의존 없음)
+   - 년주: 입춘 절입 시각 기준 / 월주: 12절(소한~대설) 절입 시각 기준 · 오호둔
+   - 일주: 1970-01-01(신사일) 기준 일수 / 시주: 시두법
+   - 절입 시각: 1895~2105년 12절 표(analysis/gen_jieqi_table.py, sxtwl 천문계산
+     +1시간 → KST, 분 단위 반올림). input은 모두 '한국 표준시 벽시계 시각'으로 본다.
+   ※ 진태양시(경도) 보정, 1948~60·1987~88 서머타임은 반영하지 않는다.
+   ========================================================================== */
+var JIEQI_START_YEAR = 1895;
+var JIEQI_B36 = (
+  "05gv128m1zbj2wws3v2v4tqp5so46rk27q408o4w9ll0aik805qk12i81zl32x6b3vch4u0e5sxv6rtu7qdq8oej9lulaits" +
+  "04w411nt1yqp2wby3ui34t5z5s3g6qze7pj98nk19l02ahz9055o11xg1z0e2wlo3urt4tfq5sd86r977pt38ntv9l9xai94" +
+  "05fh12771za22wv93v1a4tp55sml6rio7q2o8o3k9ljnaiit05p412gs1zjm2x4t3vav4tyr5swa6rsf7qch8odd9ltgaisk" +
+  "05yt12qg1ztb2xek3vkq4u8o5t686s2a7qma8on69m3aaj2h068s130e20382xod3vuf4ui85tfm6sbm7qvm8owl9mcuajc5" +
+  "06ik13a720cz2xy23w414urv5tpd6slg7r5i8p6i9mmpajlz06sd13k020ms2y7v3wdv4v1p5tz86svc7rfe8pgc9mwhajvp" +
+  "05y312ps1zsm2xdq3vjq4u7i5t4w6s0x7qky8olw9m22aj1b067p12zg202c2xnj3vtk4uhd5ter6sas7qus8ovr9mbzajb9" +
+  "06hn139b20c32xx73w364uqx5tob6skc7r4e8p5f9mloajkz06rd13iz20lq2y6s3wcq4v0j5ty06su37re48pf39mvaajuk" +
+  "05wx12ol1zrd2xch3vij4u6e5t3w6rzy7qjz8okv9m11aj0b066q12yf20192xmb3vs74ufw5td96s997qta8ou99mahaj9t" +
+  "06g9137y20ar2xvt3w1o4upe5tmt6siw7r318p439mkbajjk06pv13hi20k92y5c3wbb4uz35twl6ssp7rcu8pdv9mu3ajtb" +
+  "05vm12n71zpx2xb03vgz4u4p5t236ry47qi68oj89lziaiyt065712wt1zzk2xkm3vqk4uec5tbr6s7t7qrw8osz9m9baj8p" +
+  "06f4136p209c2xu93w034uns5tl86shc7r1h8p2l9miyajic06os13ge20j12y3y3w9q4uxe5tuu6sqz7rb58pc89msiajru" +
+  "05u912ly1zop2x9q3vfm4u3b5t0q6rwu7qgz8oi29lydaixp064412vt1zyl2xjl3vpe4ucz5ta86s677qqb8org9m7vaj7a" +
+  "06dr135f20852xt53vyy4uml5tjx6sfy7r048p199mhoajh206nh13f220hr2y2r3w8n4uwe5ttv6spy7ra38pb59mrhajqu" +
+  "05ta12kw1znl2x8l3veg4u255szj6rvj7qfm8ogn9lwxaiwb062t12ui1zxa2xia3vo54ubu5t996s5d7qpi8oql9m6xaj6b" +
+  "06cq134c20702xry3vxq4ule5tiu6sf07qz98p0f9mgsajg506mi13e220go2y1l3w7e4uv25tsh6soo7r8x8pa49mqhajpt" +
+  "05s512jp1zmc2x7a3vd64u0w5syd6ruj7qes8ofz9lweaivs062612tq1zwc2xh63vmw4uai5t7u6s3w7qo48opd9m5waj5f" +
+  "06bx133i20622xqu3vwh4uk15the6sdj7qxt8oz39mflajf206lj13d420fp2y0j3w674utt5tr86snf7r7q8p8y9mpdajot" +
+  "05ra12ix1zlk2x6f3vc44tzn5sww6rsx7qd48oeb9luraiu8060r12sf1zv52xg13vlr4u9a5t6k6s2l7qms8oo19m4kaj43" +
+  "06ak1325204q2xpk3vva4uiu5tg66sc97qwh8oxr9meaajds06k913bt20ed2xz63w4v4usg5tps6slw7r638p7a9mnqajn6" +
+  "05pn12h91zjv2x4q3vai4ty55svk6rrq7qbx8od49ltjaisz05zg12r41ztq2xek3vk74u7p5t506s147qlc8oml9m33aj2l" +
+  "0692130p203a2xo23vto4uh65tei6sao7qv08owc9mcuajc906in13a520cp2xxj3w384uqv5toa6skj7r4x8p689mmrajm6" +
+  "05ok12g21zik2x3d3v934twn5sty6rq17qab8obn9ls7airq05y712pr1zsa2xd13vin4u675t3j6rzp7qk08old9m20aj1m" +
+  "068412zm20222xmp3vs94ufs5td66s9f7qtu8ov99mbwajbh06i0139k20c02xwn3w244upk5tmw6sj37r3h8p4u9mlfajky" +
+  "05ng12f21zhm2x2d3v7y4tvf5ssr6roy7q9c8oaq9lrcaiqw05xe12p11zrl2xcc3vhv4u595t2g6ryi7qiu8oka9m0zaj0n" +
+  "067712ys201b2xlz3vrh4uev5tc36s877qsj8oty9manaja906gr138b20as2xvi3w144uon5tm06si77r2k8p3x9mkjajk4" +
+  "05mm12e71zgq2x1g3v714tuh5srr6rnt7q828o9d9lpyaipk05w412ns1zqd2xb33vgl4u415t1b6rxg7qhr8oj59lzraizc" +
+  "065u12xe1zzw2xkk3vq34udj5taw6s757qrl8ot19m9oaj9806fo1376209m2xu93vzs4un85tkj6sgq7r158p2k9mj7ajiq" +
+  "05l512cn1zf32wzs3v5d4tsv5sq86rmf7q6u8o8b9lp0aiol05v312ml1zoz2x9k3vf14u2f5szp6rvv7qga8ohs9lykaiya" +
+  "064u12wd1zyr2xj93vol4ubx5t966s5d7qpu8orc9m83aj7q06ea135t20872xsr3vy64ulk5tix6sf77qzq8p189mhyajhk" +
+  "05k212bm1ze22wyp3v444trg5son6rkr7q558o6m9lndain105tl12l71znp2x8b3vdq4u115sy76rub7qeq8og99lx3aiws" +
+  "063c12uu1zx72xhr3vn64uaj5t7u6s427qok8oq49m6xaj6n06d6134o20702xrj3vwy4ukc5thm6sds7qy78ozo9mgeajg2" +
+  "05im12a71zcm2wx73v2m4tq15snc6rjk7q408o5i9lm8ailw05sg12k11zmh2x703vcd4tzo5swx6rt57qdn8of79lw0aivq" +
+  "062a12tu1zw92xgr3vm34u9c5t6k6s2s7qnc8ooy9m5qaj5d06bu133b205o2xq83vvn4uj15tgd6sco7qx98oyx9mfqajfe" +
+  "05hv129a1zbn2ww63v1l4toy5sm76ric7q2t8o4f9llaail205rn12j51zlh2x5y3vb94tyj5svr6rry7qcf8oe29luzaiut" +
+  "061e12sw1zv52xfj3vks4u825t5e6s1p7qmc8oo09m4waj4p06ba132t20542xpi3vur4ui05tf86sbg7qvz8oxl9mefaje5" +
+  "05gq128a1zap2wv73v0i4tnq5skx6rh57q1o8o3b9lk7aijy05qi12i21zkf2x4w3va64txe5suj6rqp7qb88ocx9ltvaitq" +
+  "060c12rv1zu62xel3vjt4u705t456s0b7qku8omh9m3daj35069q1317203i2xnx3vt84ugj5tdu6sa37qun8owa9md5ajcw" +
+  "05fh126z1z9b2wtr3uz24tmb5sjk6rfq7q078o1t9linaiif05p212gm1ziy2x3e3v8m4tvs5ssz6rp67q9q8obe9lsaais1" +
+  "05yl12q11zsb2xco3vhw4u555t2f6rys7qji8olb9m29aj20068i12zw20242xmh3vrp4uey5tc76s8g7qt38ouu9mbrajbj" +
+  "05e1125g1z7p2ws23uxa4tkj5shr6re17pyn8o0f9lhgaiha05nw12fc1zhj2x1t3v6y4tu45srb6rnl7q898oa39lr6air5" +
+  "05xu12pb1zri2xbp3vgr4u3u5t0z6rx97qhx8ojq9m0raj0m067912yr20102xla3vqe4udj5tar6s727qrs8otm9manajah" +
+  "05d3124l1z6w2wra3uwg4tjk5sgo6rcu7pxg8nz89lgaaig705mv12ef1zgq2x133v694ttb5sqd6rmi7q728o8v9lpyaipw" +
+  "05wk12o01zq82xai3vfn4u2t5t016rwb7qh08oiu9lzxaizu066h12xx20042xkf3vpk4ucs5ta06s697qqt8osj9m9iaj9d" +
+  "05c1123j1z5t2wq53uvb4tih5sfo6rbx7pwj8nya9lf8aif305lr12d91zfj2wzt3v4w4ts05sp76rli7q688o829lp4aip0" +
+  "05vn12n41zpb2x9k3ven4u1q5syv6rv67qfw8ohr9lysaiym065512wj1zyp2xiy3vo34ub95t8h6s4u7qpm8orj9m8maj8g" +
+  "05az122c1z4g2woq3utv4th05se76rag7pv58nx19le5aie405ks12c81zec2wyi3v3j4tqk5snp6rjy7q4n8o6j9lnpainp" +
+  "05ud12ls1znu2x7w3vcu4tzv5sx36rth7qec8ogc9lxiaixg064412vj1zxn2xhr3vmq4u9r5t6x6s387qo08opx9m71aj6y" +
+  "059m12131z3a2wni3usi4tfh5scj6r8s7pti8nvf9lcmaicl05j912aq1zcv2wx13v1z4toy5sm06ria7q318o529lmbaime" +
+  "05t412kk1zmo2x6t3vbr4tyq5svt6rs17qcr8oep9lvwaivw062l12u01zw42xg93vl94u8a5t5g6s1r7qmi8oof9m5laj5k" +
+  "058911zp1z1v2wm13ur24te35sb86r7i7ps88nu49lbaaiba05i0129j1zbq2wvw3v0u4tnt5skv6rh47q1v8o3t9ll0aikz" +
+  "05rm12j11zl42x583va64tx65sud6rqs7qbp8odr9lv0aiuy061j12sw1zuy2xf23vk24u755t4c6s0p7qli8onj9m4raj4q" +
+  "057c11yq1z0s2wkw3upv4tcx5sa16r6c7pr58nt59lafaiah05h6128l1zal2wul3uzf4tmd5sji6rfw7q0s8o2w9lk8aike" +
+  "05r512il1zkm2x4l3v9d4tw95std6rpq7qam8oco9ltyaitz060p12s41zu72xe83vj24u5z5t326rzf7qkb8ome9m3oaj3p" +
+  "056d11xt1yzw2wk03uox4tbu5s8v6r547ppy8ns19l9dai9h05g8127o1z9s2wtu3uyp4tll5sik6rer7pzj8o1l9liyaij2" +
+  "05ps12h51zj52x343v7y4tuw5ss06roc7q988obd9lspaist05zj12qw1zsw2xcv3vhq4u4q5t1v6ry87qj18ol19m2baj2d" +
+  "055311wj1yyl2wim3unh4tae5s7h6r3r7pol8nql9l7uai7x05en12631z852ws43uwv4tjp5sgr6rd57py38o099lhnaihr" +
+  "05og12fu1zhu2x1t3v6k4ttf5sqi6rmv7q7t8o9z9lrcaire05y112pc1zrb2xba3vg34u305t036rwg7qhe8ojl9m0zaj12" +
+  "053q11v21yx02wgy3ulr4t8n5s5p6r217pmy8np49l6kai6s05dl12501z6y2wqu3uvk4tid5sfe6rbp7pwl8nyq9lg6aige" +
+  "05n712el1zgi2x0c3v4z4trr5sou6rl97q6a8o8j9lpzaiq505ww12oa1zq92xa63vew4u1q5syt6rv77qg58oic9lzqaizv" +
+  "052m11u11yw32wg23uku4t7n5s4n6r0w7pls8nny9l5eai5l05cc123r1z5q2wpn3uub4th35se36rae7pvd8nxn9lf7aifg" +
+  "05m912dm1zfk2wzf3v454tqy5so06rkd7q5c8o7j9lozaip505vw12na1zp82x933vdu4u0o5sxr6ru57qf38oh99lyoaiyt" +
+  "051k11sy1yux2wet3ujj4t6d5s3f6qzs7pkr8nmy9l4eai4l05bd122s1z4s2wop3utd4tg55sd66r9j7pui8nwr9le8aiee" +
+  "05l312ce1zea2wy33v2r4tpi5smk6rj17q458o6i9lo0aio605uu12m31znx2x7q3vcf4tza5swe6rsu7qdw8og79lxqaixx" +
+  "050n11rz1ytu2wdn3uib4t545s256qyi7pjh8nlr9l3bai3l05ae121r1z3k2wn83urq4tee5sbe6r7t7psw8nva9lcxaida" +
+  "05k512bi1zdc2wx13v1j4to65sl66rhn7q2r8o539lmnaimx05tp12l31zmz2x6q3vba4txy5suw6rr97qcb8oeo9lw8aiwh" +
+  "04z911qm1ysj2wcc3ugx4t3k5s0h6qwr7phs8nk59l1sai24058z120e1z2b2wm43uqo4tdc5sa96r6i7prh8ntt9lbgaibs" +
+  "05im129y1zbr2wvh3v014tmp5sjp6rg27q148o3h9ll2aild05s612jj1zlc2x533v9o4twg5sti6rpx7qay8od89luraiv0" +
+  "04xu11p81yr52way3ufj4t2a5rza6qvn7pgo8niy9l0gai0p057i11yw1z0r2wkh3uoy4tbk5s8j6r4z7pq48nsl9la8aiaj" +
+  "05hb128m1zaf2wu43uyn4tlb5sic6rev7q028o2j9lk5aike05r412id1zk42x3t3v8d4tv45ss46rok7q9p8oc69ltuaiu5" +
+  "04ww11o51ypw2w9k3ue14t0p5rxo6qu37pf88nhp9kzhahzw056s11y51yzw2wji3unx4tai5s7h6r3x7pp18nrj9l99ai9o" +
+  "05gj127v1z9l2wt53uxi4tk25sh16rdi7pyq8o199lizaijd05q712hj1zjb2x2y3v7d4tty5sqx6rnc7q8i8ob09lsqait3" +
+  "04vy11nb1yp62w8v3udd4szy5rwv6qt67pe98ngp9kygahyv055q11x31yyv2wih3umv4t9d5s686r2l7pnq8nq99l82ai8k" +
+  "05fg126s1z8i2ws33uwi4tj35sg26rch7pxn8o059lhuaii805p312gf1zi72x1t3v694tsv5spv6rm97q7d8o9t9lrhairt" +
+  "04un11m11ynt2w7g3ubu4syd5rva6qro7pct8nfa9kx0ahxf054a11vo1yxh2wh43uli4t825s4z6r1e7pml8np49l6vai79" +
+  "05e1125a1z6z2wqk3uux4thh5sef6raw7pw58nyr9lgjaigx05no12ew1zgj2x023v4h4tr35so36rkk7q5s8o8d9lq5aiqk" +
+  "04te11ko1ymc2w5x3uab4sww5rtv6qqb7pbh8ne09kvtahwb053711ui1yw52wfk3ujs4t685s346qzl7pkv8nni9l5dai5x" +
+  "05cu12451z5t2wp83utg4tfw5scu6r9d7pup8nxd9lf7aifm05mh12ds1zfh2wz13v3c4tpu5smq6rj67q4f8o729lowaipc" +
+  "04s611jh1yl62w4q3u904svf5rs86qol7p9t8ncg9kueahuy051v11t71yuw2wee3uip4t565s216qyg7pjo8nmb9l49ai4t" +
+  "05bp122z1z4l2wo13usa4tes5sbp6r857ptf8nw29ldxaieg05lc12cm1ze92wxp3v1y4toh5slf6rhw7q358o5r9lnlaio3" +
+  "04qz11ic1yk32w3m3u7x4suf5rrc6qnt7p928nbn9kthahtz050w11s71ytv2wda3uhh4t3v5s0p6qx67pij8nl99l38ai3r" +
+  "05am121v1z3h2wmv3ur34tdj5sag6r707psf8nv69ld4aidm05kf12bm1zd72wwn3v0x4tng5ske6rgv7q278o4w9lmvaine" +
+  "04q911hi1yj22w2g3u6m4st05rpu6qm97p7j8na99ksaahsy04zy11ra1ysv2wc73ugb4t2o5rzj6qw07phd8nk49l24ai2q" +
+  "059o120z1z2k2wlw3upz4tcc5s966r5o7pr28ntu9lbtaicd05j912aj1zc52wvj3uzo4tm15siu6rfa7q0m8o3d9llcailx" +
+  "04ou11g51yht2w1a3u5i4srw5rop6ql47p6e8n939kr3ahrq04yo11py1yrj2wav3uez4t1a5ry26qug7pfs8nik9l0mai1a" +
+  "058811zi1z122wkc3uog4tat5s7p6r477ppl8nsc9labaiaw05ht12921zan2wu03uy64tkl5shj6re27pze8o239lk1aikl" +
+  "04nh11er1ygc2vzp3u3t4sq35rmw6qjd7p4p8n7h9kpiahq404x211od1ypx2w993udc4szn5rwh6qt07peh8nhc9kzeai00" +
+  "056u11y11yzi2wis3umv4t995s646r2o7po68nr29l96ai9s05gn127s1z982wsh3uwk4tix5sfs6rca7pxp8o0k9lipaijd" +
+  "04mc11dk1yf22vyb3u2e4sor5rlm6qi57p3k8n6e9kojahpa04wb11nl1yp22w873uc44syb5rv36qrm7pd38ng19ky7ahyy" +
+  "055z11xa1yys2why3ulu4t815s4u6r1e7pmx8npv9l80ai8o05fm126w1z8g2wrr3uvt4ti35sew6rbf7pwu8nzr9lhvaiik" +
+  "04li11cs1yec2vxn3u1n4snu5rki6qgv7p298n559knbaho404v511mh1yo02w783ub84sxh5ru86qqp7pc48nf09kx7ahxy" +
+  "054x11w61yxn2wgu3ukv4t765s416r0k7plz8nov9l6zai7o05em125v1z7c2wqk3uuk4tgu5sdo6ra67pvk8nye9lghaih5" +
+  "04k411be1ycy2vw83u094smk5rje6qfy7p1e8n4a9kmeahn204u011l91ymp2w5v3u9t4sw05rss6qpb7pav8ndv9kw3ahws" +
+  "053p11uu1yw82wfd3uja4t5h5s2b6qyx7pki8nnj9l5qai6f05db124f1z5s2woy3usy4tf95sc56r8q7pua8nxa9lfiaig9" +
+  "04j711ad1ybq2vut3tyn4sks5rhj6qe07ozi8n2i9kksahln04sq11k01yld2w4e3u864sua5rr06qnl7p968nc99kukahvd" +
+  "052e11tm1yv02we23uhv4t3z5s0r6qxc7piy8nm19l4bai5305c2123a1z4o2wns3urm4tdq5saf6r6w7pse8nvf9ldpaiej" +
+  "04hk118t1yaa2vtg3txc4sji5rg86qcp7oy78n189kjjahke04rh11iq1yk32w353u6y4st25rpr6qm97p7s8nau9kt7ahu3" +
+  "051611sf1ytr2wcs3ugk4t2o5rzf6qw07phk8nkl9l2vai3o05ap121y1z3c2wmg3uqc4tcj5s9d6r5z7prj8nuk9lcsaidk" +
+  "04gl117u1y9a2vse3tw74sia5rez6qbg7owz8n019kicahj604q811hi1yix2w203u5s4sru5rok6ql47p6r8n9x9ksaaht3" +
+  "050111r61ysi2wbk3ufe4t1l5rye6qv17pgp8njv9l28ai3205a012141z2e2wle3up84tbd5s846r4n7pq88ntb9lboaick" +
+  "04fm116u1y862vr63tuy4sh25rdu6qaf7ow18mz59khjahih04pk11gs1yi32w0z3u4n4sqn5rnd6qjz7p5n8n8v9kraahs8" +
+  "04za11qi1yrt2waq3ued4t0c5rx06qtm7pfb8nii9l0wai1r058r11zy1z1b2wkb3uo34ta65s6w6r3h7pp48nsb9lapaibl" +
+  "04em115t1y762vq63ttw4sfv5rch6q8w7oug8mxm9kg3ahh304o811fg1ygr2vzp3u3c4spb5rly6qig7p428n799kpqahqo" +
+  "04xr11ox1yq62w933uct4syv5rvn6qsa7pdy8nh49kziai0f057h11yo1yzy2wiv3umk4t8m5s5b6r1u7pnf8nqj9l8wai9s" +
+  "05gu12831z9g2wsf3uw54ti55seu6rbf7px48o0b9liqaijm05qo12hu1zj42x203v5o4trn5soc6rky7q6p8oa19lsjaith" +
+  "060i12rm1zst2xbn3vf94u185sxx6ruj7qga8ojl9m23aj3106a21315202c2xl73vow4uay5t7q6s4e7qq48otf9mbyajcx" +
+  "05g112761z8e2wr83uus4tgp5sdc6r9w7pvk8nyu9lhfaiii"
+);
+var JIEQI_NAMES = ['소한', '입춘', '경칩', '청명', '입하', '망종',
+                   '소서', '입추', '백로', '한로', '입동', '대설'];
+var MONTH_BRANCH_OF_JIE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0]; // 소한→축 … 대설→자
+var GAN = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+var GAN_HANJA = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+var JI = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+var JI_HANJA = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+var GAN_OH = [0, 0, 1, 1, 2, 2, 3, 3, 4, 4];          // 0목 1화 2토 3금 4수
+var JI_OH = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+var OH_NAMES = ['목', '화', '토', '금', '수'];
+var ZODIAC = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+var SAJU_MIN_YEAR = 1900;
+var SAJU_MAX_YEAR = 2100;
+
+function jieqiMinutes(year, idx) {
+  var pos = (year - JIEQI_START_YEAR) * 48 + idx * 4;
+  return parseInt(JIEQI_B36.substr(pos, 4), 36);
+}
+
+function kstStamp(y, m, d, h, mi) {           // KST 벽시계 → 비교용 타임스탬프
+  return Date.UTC(y, m - 1, d, h, mi, 0);
+}
+
+function termStamp(year, idx) {               // 절입 시각(연중 분) → 타임스탬프
+  return Date.UTC(year, 0, 1) + jieqiMinutes(year, idx) * 60000;
+}
+
+function termText(year, idx) {
+  var t = new Date(termStamp(year, idx));
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return t.getUTCFullYear() + '-' + p(t.getUTCMonth() + 1) + '-' + p(t.getUTCDate()) +
+         ' ' + p(t.getUTCHours()) + ':' + p(t.getUTCMinutes());
+}
+
+/* hour가 null이면 시주 미상(삼주). minute은 0~59 */
+function computeSaju(y, m, d, hour, minute) {
+  var known = (hour !== null && hour !== undefined);
+  var hh = known ? hour : 0;
+  var mm = minute || 0;
+  var birth = kstStamp(y, m, d, hh, mm);
+
+  // 1) 년주 — 입춘 절입 기준
+  var lichunStamp = termStamp(y, 1);
+  var beforeLichun = birth < lichunStamp;
+  var sajuYear = beforeLichun ? y - 1 : y;
+  var yOff = ((sajuYear - 4) % 60 + 60) % 60;
+  var yg = yOff % 10, yj = yOff % 12;
+
+  // 2) 월주 — 지나간 12절 중 가장 최근 절입
+  var bestT = -Infinity, bestYear = y, bestIdx = 0, i, yy, t;
+  for (yy = y - 1; yy <= y + 1; yy++) {
+    if (yy < SAJU_MIN_YEAR || yy > SAJU_MAX_YEAR) continue;
+    for (i = 0; i < 12; i++) {
+      t = termStamp(yy, i);
+      if (t <= birth && t > bestT) { bestT = t; bestYear = yy; bestIdx = i; }
+    }
+  }
+  var mj = MONTH_BRANCH_OF_JIE[bestIdx];
+  var mOrd = ((mj - 2) % 12 + 12) % 12;             // 인월 = 0
+  var mg = (yg * 2 + 2 + mOrd) % 10;
+
+  // 3) 일주 — 1970-01-01 = 신사(辛巳) = 60갑자 17
+  var dayNo = Math.floor(birth / 86400000);
+  var dOff = ((dayNo + 17) % 60 + 60) % 60;
+  var dg = dOff % 10, dj = dOff % 12;
+
+  // 4) 시주 — 시두법
+  var hg = null, hj = null;
+  if (known) {
+    hj = Math.floor((hh + 1) / 2) % 12;
+    hg = (dg * 2 + hj) % 10;
+  }
+
+  // 5) 오행 집계 (시주 미상이면 6글자 기준)
+  var chars = [yg, yj, mg, mj, dg, dj];
+  if (known) { chars.push(hg, hj); }
+  var counts = [0, 0, 0, 0, 0];
+  for (i = 0; i < chars.length; i++) {
+    counts[i % 2 === 0 ? GAN_OH[chars[i]] : JI_OH[chars[i]]]++;
+  }
+  var maxVal = -1, minVal = 99, dominant = 0, lacking = 0, j;
+  for (j = 0; j < 5; j++) {
+    if (counts[j] > maxVal) { maxVal = counts[j]; dominant = j; }
+    if (counts[j] < minVal) { minVal = counts[j]; lacking = j; }
+  }
+
+  var nextIdx = (bestIdx + 1) % 12, nextYear = bestYear + (nextIdx === 0 ? 1 : 0);
+
+  return {
+    year:  { gan: yg, ji: yj, ganOh: GAN_OH[yg], jiOh: JI_OH[yj] },
+    month: { gan: mg, ji: mj, ganOh: GAN_OH[mg], jiOh: JI_OH[mj] },
+    day:   { gan: dg, ji: dj, ganOh: GAN_OH[dg], jiOh: JI_OH[dj] },
+    hour:  known ? { gan: hg, ji: hj, ganOh: GAN_OH[hg], jiOh: JI_OH[hj] } : null,
+    sajuYear: sajuYear,
+    beforeLichun: beforeLichun,
+    lichunAt: termText(y, 1),
+    zodiac: ZODIAC[yj] + '띠',
+    ilju: GAN[dg] + JI[dj] + '일주',
+    dayMaster: GAN[dg],
+    ohaeng: counts,
+    charCount: chars.length,
+    dominant: dominant,
+    lacking: lacking,
+    monthTerm: {
+      name: JIEQI_NAMES[bestIdx],
+      year: bestYear,
+      at: termText(bestYear, bestIdx),
+      nextName: JIEQI_NAMES[nextIdx],
+      nextAt: termText(nextYear, nextIdx)
+    }
+  };
+}
+/* ==== MANSERYEOK ENGINE END ==== */
+    </script>
+
+    <!-- ===== 화면 로직 ===== -->
+    <script>
+(function () {
+    'use strict';
+
+    var OH_META = [
+        { name: '목(木)', label: '목', color: 'bg-emerald-500', text: 'text-emerald-400', over: '생각과 계획이 많아 벌여 놓은 일이 겹치기 쉽습니다.', fill: '시작하는 힘을 보태는 일(새로운 배움, 아침 산책, 초록을 가까이하기)이 도움이 됩니다.' },
+        { name: '화(火)', label: '화', color: 'bg-rose-500', text: 'text-rose-400', over: '표현과 감정이 앞서는 편이라, 속도를 조금 늦추면 신뢰가 쌓입니다.', fill: '드러내고 표현하는 연습(말하기, 발표, 햇볕과 사람)이 부족한 기운을 채웁니다.' },
+        { name: '토(土)', label: '토', color: 'bg-amber-500', text: 'text-amber-400', over: '안정과 신용이 강점이지만 변화를 미루는 습관이 되지 않도록 주의하세요.', fill: '생활의 리듬과 저축처럼 쌓는 습관이 중심을 잡아 줍니다.' },
+        { name: '금(金)', label: '금', color: 'bg-slate-300', text: 'text-slate-200', over: '결단과 정리가 빠른 대신 사람을 재단하는 듯한 인상을 줄 수 있습니다.', fill: '미뤄 둔 정리와 끊어내는 결단이 막힌 흐름을 틔웁니다.' },
+        { name: '수(水)', label: '수', color: 'bg-sky-500', text: 'text-sky-400', over: '지혜와 유연함이 크지만 생각이 많아 실행이 늦어질 수 있습니다.', fill: '쉬고 비우는 시간, 물을 가까이하는 생활이 답답함을 풀어 줍니다.' }
+    ];
+
+    var GAN_DESC = [
+        '곧게 자라는 큰 나무의 기운입니다. 앞장서서 길을 열고 원칙을 지키는 힘이 있습니다. 고집이 세어 꺾이지 않으려 할 때 주변과 부딪히기 쉬우니, 때로 유연하게 휘어지는 법을 익히면 좋습니다.',
+        '담장을 타고 오르는 덩굴의 기운입니다. 상황에 맞춰 부드럽게 적응하고 사람들 사이를 잇는 힘이 뛰어납니다. 자기 주장을 조금 더 분명히 할 때 존재감이 커집니다.',
+        '한낮의 태양 같은 기운입니다. 밝고 열정적이며 표현이 시원합니다. 사람을 끌어당기는 힘이 크지만, 시작한 일을 끝까지 데우는 지속력이 관건입니다.',
+        '촛불처럼 은은하게 주변을 밝히는 기운입니다. 섬세한 통찰과 따뜻함으로 사람의 마음을 읽습니다. 감정의 온도가 오르내릴 때는 결정을 하루 미루는 편이 안전합니다.',
+        '산처럼 듬직한 흙의 기운입니다. 맡은 일을 끝까지 지고 가는 신용과 포용력이 있습니다. 변화가 빠른 자리에서는 몸이 먼저 움직이도록 연습해 보세요.',
+        '잘 가꾼 밭 같은 흙의 기운입니다. 실속을 챙기고 사람을 돌보는 능력이 좋습니다. 남의 일까지 떠안지 않도록 경계를 그어 주는 것이 필요합니다.',
+        '원석을 깎아 칼로 만드는 쇠의 기운입니다. 결단이 빠르고 의리가 있습니다. 직설적인 표현이 상대에게는 날카롭게 닿을 수 있어 한 박자 쉬어 말하면 좋습니다.',
+        '세공된 보석 같은 쇠의 기운입니다. 정교함과 미적 감각, 자존심이 있습니다. 예민함이 올라올 때는 판단을 서두르지 않는 편이 좋습니다.',
+        '큰 강과 바다의 물 기운입니다. 흐름을 읽고 크게 품는 지혜가 있습니다. 관심이 넓게 퍼지기 쉬우니 한 줄기로 모을 중심을 정해 두세요.',
+        '이슬과 샘물의 물 기운입니다. 섬세한 직관으로 남이 놓친 것을 봅니다. 생각이 많아질 때는 몸을 움직여 결론을 앞당기는 것이 도움이 됩니다.'
+    ];
+
+    var JI_DESC = [
+        '밤의 물입니다. 조용히 관찰하고 계산하는 힘이 있어 말보다 결과로 보여주는 편입니다.',
+        '겨울의 창고입니다. 느리지만 단단하게 쌓아 올리는 인내가 있습니다.',
+        '새벽의 숲입니다. 시작하는 힘과 도전 정신이 강해 늘 앞장서게 됩니다.',
+        '봄의 새싹입니다. 부드럽게 밀고 나가며 분위기를 읽는 감각이 좋습니다.',
+        '용의 땅입니다. 변화가 많고 그릇이 큽니다. 한 우물을 파는 연습이 약이 됩니다.',
+        '한낮의 불입니다. 집중력과 직감이 강하고, 한번 꽂히면 끝까지 파고듭니다.',
+        '정오의 태양입니다. 활발하고 표현이 분명해 사람들 사이에서 눈에 띕니다.',
+        '늦여름의 흙입니다. 정리하고 조율하는 솜씨와 속정이 깊습니다.',
+        '초가을의 쇠입니다. 실행이 빠르고 움직임과 변화를 즐깁니다.',
+        '가을의 보석입니다. 정돈과 완성도에 대한 감각이 세심합니다.',
+        '저녁의 땅입니다. 책임과 의리를 중히 여겨 맡은 사람을 끝까지 지킵니다.',
+        '깊은 밤의 물입니다. 포용력과 상상력이 크고 내면의 세계가 넓습니다.'
+    ];
+
+    var DOM_GOOD = ['기획하고 시작하는 힘이 좋습니다', '표현하고 밀고 나가는 힘이 좋습니다',
+        '사람을 붙잡고 안정을 만드는 힘이 좋습니다', '판단하고 정리하는 힘이 좋습니다',
+        '흐름을 읽고 품는 힘이 좋습니다'];
+    var LACK_WEAK = ['시작하는 힘이 약해 계획만 세우고 미루는 장면이 생깁니다',
+        '드러내는 힘이 약해 실력에 비해 알아봐 주는 사람이 적습니다',
+        '중심을 잡아 주는 흙이 얇아 생활이 자주 흔들립니다',
+        '끊어내는 힘이 약해 미련이 일을 질질 끌게 합니다',
+        '쉬어 가는 힘이 약해 생각이 마르고 답답해지기 쉽습니다'];
+
+    var personas = [
+        { id: 'chilseong', name: '칠성할매', tag: '자녀 · 부부 · 살림', emoji: '👵🏻',
+          quote: '아기씨 들어오는 달과 부부 백년해로 길목은 하늘이 이미 정해놓았느니라.',
+          tone: 'halmae', bg: 'from-amber-500 to-orange-700' },
+        { id: 'yeonhong', name: '연홍선녀', tag: '인연 · 마음 · 재회', emoji: '👘',
+          quote: '그 사람이 밤마다 네 SNS를 염탐하는 이유, 사주 속 도화살에 다 적혀 있어.',
+          tone: 'fairy', bg: 'from-pink-500 to-rose-700' },
+        { id: 'dandan', name: '단단할매', tag: '재물 · 문서 · 일', emoji: '🔮',
+          quote: '쓸데없는 데 기 빼지 마라. 막힌 돈줄 뚫는 방위만 딱 짚어줄 테니.',
+          tone: 'halmae2', bg: 'from-emerald-500 to-teal-700' },
+        { id: 'cheongun', name: '청운도사', tag: '사업 · 이직 · 전환점', emoji: '🧙🏻‍♂️',
+          quote: '움직일 때와 멈출 때를 알면 10년 고생할 일을 1년에 끝낼 수 있습니다.',
+          tone: 'master', bg: 'from-indigo-500 to-blue-700' }
+    ];
+
+    var selectedPersonaId = personas[0].id;
+    var current = null;
+
+    function $(id) { return document.getElementById(id); }
+    function icons() { if (window.lucide && window.lucide.createIcons) { window.lucide.createIcons(); } }
+
+    function showToast(message) {
+        var container = $('toastContainer');
+        if (!container) return;
+        var toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-3 rounded-xl border border-amber-500/50 bg-gray-900/95 text-amber-200 shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2';
+        toast.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i><span></span>';
+        toast.querySelector('span').textContent = message;
+        container.appendChild(toast);
+        icons();
+        setTimeout(function () {
+            toast.style.opacity = '0';
+            setTimeout(function () { toast.remove(); }, 300);
+        }, 3600);
+    }
+
+    function renderPersonaCards() {
+        var grid = $('personaGrid');
+        if (!grid) return;
+        grid.innerHTML = personas.map(function (p) {
+            var on = p.id === selectedPersonaId;
+            return '<div data-persona="' + p.id + '" role="button" tabindex="0" aria-pressed="' + on + '"' +
+                ' class="cursor-pointer rounded-2xl p-4 sm:p-5 transition-all border-2 ' +
+                (on ? 'border-amber-500 bg-amber-500/10 shadow-lg' : 'border-gray-800 bg-gray-900/70 hover:border-gray-700') + '">' +
+                '<div class="flex items-start gap-3.5">' +
+                '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ' + p.bg + ' flex items-center justify-center text-2xl shrink-0 shadow-md">' + p.emoji + '</div>' +
+                '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                '<h3 class="font-bold text-base text-white truncate">' + p.name + '</h3>' +
+                '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-gray-800 text-amber-300 shrink-0">' + p.tag + '</span>' +
+                '</div>' +
+                '<p class="text-xs text-gray-400 mt-2 line-clamp-2">“' + p.quote + '”</p>' +
+                '</div></div></div>';
+        }).join('');
+        Array.prototype.forEach.call(grid.querySelectorAll('[data-persona]'), function (el) {
+            function pick() {
+                selectedPersonaId = el.getAttribute('data-persona');
+                renderPersonaCards();
+            }
+            el.addEventListener('click', pick);
+            el.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+            });
+        });
+    }
+
+    var PILLAR_NOTE_HOUR = ['자시(00:30 기준)', '축시(02:30 기준)', '인시(04:30 기준)', '묘시(06:30 기준)',
+        '진시(08:30 기준)', '사시(10:30 기준)', '오시(12:30 기준)', '미시(14:30 기준)',
+        '신시(16:30 기준)', '유시(18:30 기준)', '술시(20:30 기준)', '해시(22:30 기준)'];
+
+    function sajuOf(persona) {
+        var dateStr = $('userBirthDate').value;
+        var timeVal = $('userBirthTime').value;
+        var parts = dateStr.split('-');
+        var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+        if (!y || !m || !d) return null;
+        if (y < SAJU_MIN_YEAR || y > SAJU_MAX_YEAR) return null;
+        var hour = null, minute = 0, timeIdx = null;
+        if (timeVal !== 'unknown') {
+            timeIdx = parseInt(timeVal, 10);
+            hour = timeIdx * 2;
+            minute = 30;
+        }
+        return { y: y, m: m, d: d, hour: hour, minute: minute, timeIdx: timeIdx,
+                 dateStr: dateStr, timeVal: timeVal };
+    }
+
+    function pillarCell(label, p, highlight) {
+        var known = !!p;
+        var gan = known ? GAN[p.gan] : '미상';
+        var ji = known ? JI[p.ji] : '미상';
+        var ganH = known ? GAN_HANJA[p.gan] : '—';
+        var jiH = known ? JI_HANJA[p.ji] : '—';
+        var ohG = known ? OH_META[p.ganOh].label : '';
+        var ohJ = known ? OH_META[p.jiOh].label : '';
+        return '<div class="rounded-xl p-2.5 sm:p-3 border ' + (highlight ? 'border-amber-500 bg-amber-500/10' : 'border-gray-800 bg-gray-900/90') + '">' +
+            '<div class="text-[10px] sm:text-[11px] font-semibold whitespace-nowrap h-7 flex items-center justify-center ' +
+            (highlight ? 'text-amber-400' : 'text-gray-400') + ' mb-2">' + label + '</div>' +
+            '<div class="pillar-cell rounded mb-1.5 py-1.5">' +
+            '<div class="font-serif-kr text-lg sm:text-xl font-bold ' + (known ? 'text-white' : 'text-gray-500') + '">' + gan + '</div>' +
+            '<div class="text-[10px] text-gray-500">' + ganH + (ohG ? ' · ' + ohG : '') + '</div></div>' +
+            '<div class="pillar-cell rounded py-1.5">' +
+            '<div class="font-serif-kr text-lg sm:text-xl font-bold ' + (known ? 'text-amber-200' : 'text-gray-500') + '">' + ji + '</div>' +
+            '<div class="text-[10px] text-gray-500">' + jiH + (ohJ ? ' · ' + ohJ : '') + '</div></div></div>';
+    }
+
+    function renderResult(name, gender, concern, persona, saju, meta) {
+        $('previewPersonaBadge').textContent = persona.emoji + ' ' + persona.name + ' · ' + persona.tag;
+        $('previewUserName').textContent = name;
+        $('previewPersonaNameTitle').textContent = persona.name;
+
+        var metaLine = meta.dateStr + ' (양력) · ' + gender + ' · ' + saju.zodiac;
+        metaLine += ' · ' + (meta.hour === null ? '시각 미상' : PILLAR_NOTE_HOUR[meta.timeIdx]);
+        $('previewUserMeta').textContent = metaLine;
+        $('previewIljuBadge').textContent = saju.ilju;
+
+        $('fourPillarsGrid').innerHTML =
+            pillarCell('시주(時柱)', saju.hour, false) +
+            pillarCell('일주(日柱 · 나)', saju.day, true) +
+            pillarCell('월주(月柱)', saju.month, false) +
+            pillarCell('년주(年柱)', saju.year, false);
+
+        $('pillarNote').textContent = saju.hour
+            ? '여덟 글자 전체로 계산했습니다.'
+            : '시각을 몰라 시주를 비웠습니다. 여섯 글자(삼주)로 계산했습니다.';
+
+        // 절기 근거
+        var t = saju.monthTerm;
+        var lines = [];
+        lines.push('· 월주는 <b>' + t.name + ' ' + t.at + '</b>부터 다음 절기 <b>' + t.nextName + ' ' + t.nextAt +
+                   '</b> 전까지의 구간으로 정해집니다 → <b>' + JI[saju.month.ji] + '(' + JI_HANJA[saju.month.ji] + ')월</b>');
+        lines.push(saju.beforeLichun
+            ? '· 입춘 <b>' + saju.lichunAt + '</b> 이전 출생이라 년주는 전년도 간지 <b>' + GAN[saju.year.gan] + JI[saju.year.ji] + '년</b>입니다.'
+            : '· 입춘 <b>' + saju.lichunAt + '</b> 이후 출생이라 년주는 <b>' + GAN[saju.year.gan] + JI[saju.year.ji] + '년</b>입니다.');
+        lines.push('· 절입 시각은 한국 표준시(KST) 기준입니다.');
+        $('termBasis').innerHTML = lines.join('<br>');
+
+        // 오행
+        var counts = saju.ohaeng, total = 0, i;
+        for (i = 0; i < 5; i++) total += counts[i];
+        $('dominantOhaengText').textContent = '가장 강한 기운: ' + OH_META[saju.dominant].name;
+        var bars = '';
+        for (i = 0; i < 5; i++) {
+            var pct = Math.round((counts[i] / total) * 100);
+            bars += '<div><div class="flex justify-between text-xs mb-1">' +
+                '<span class="font-semibold ' + OH_META[i].text + '">' + OH_META[i].name + '</span>' +
+                '<span class="text-gray-400">' + counts[i] + '글자 (' + pct + '%)</span></div>' +
+                '<div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden"><div class="' + OH_META[i].color +
+                ' h-full rounded-full" style="width:' + Math.max(pct, 6) + '%"></div></div></div>';
+        }
+        $('ohaengBars').innerHTML = bars;
+        $('ohaengBasisNote').textContent = saju.hour
+            ? '여덟 글자의 천간·지지 오행을 각 1개씩 세었습니다(지장간 제외).'
+            : '시각을 몰라 여섯 글자 기준으로 셉니다(지장간 제외). 일부 오행이 실제보다 적게 보일 수 있습니다.';
+
+        // 무료 풀이
+        var dom = OH_META[saju.dominant], lack = OH_META[saju.lacking];
+        var intro, closing;
+        if (persona.tone === 'halmae') {
+            intro = '어허, ' + name + '아. 네 원국 여덟 글자를 펼쳐 봤구나. 겉으로 보이는 것과 속에 쌓인 결이 꽤 다르단다. 하나씩 짚어 주마.';
+            closing = '이 결만 알아도 어디서 힘이 빠지는지는 보인다. 나머지 시기와 방향은 아래 리포트에서 달을 짚어 주마.';
+        } else if (persona.tone === 'fairy') {
+            intro = name + '님, 기다리셨죠? 원국 여덟 글자를 모두 읽었어요. 생각보다 단단한 사람이라는 게 첫 줄부터 보여요.';
+            closing = name + '님의 결을 알면 흔들리는 지점이 어디인지도 보여요. 그 지점은 리포트에서 더 자세히 풀어 드릴게요.';
+        } else if (persona.tone === 'halmae2') {
+            intro = '됐다, ' + name + '아. 군더더기 없이 핵심만 짚어 준다. 잘 봐라.';
+            closing = '살림은 빈 곳을 채우는 쪽으로 꾸려야 한다. 그 방법은 리포트에 적어 두마.';
+        } else {
+            intro = name + '님의 사주 원국을 만세력으로 세워 보았습니다. 먼저 타고난 결부터 보시죠.';
+            closing = '원국의 결을 알면 어디에 힘을 주고 어디를 비워야 하는지가 보입니다. 그 우선순위는 리포트에서 다룹니다.';
+        }
+        var summary = intro + ' ' +
+            '일주는 ' + saju.ilju + '이고, 오행에서는 ' + dom.label + ' 기운이 가장 강하며 ' + lack.label + ' 기운이 가장 약합니다. ' +
+            DOM_GOOD[saju.dominant] + ', 반면 ' + LACK_WEAK[saju.lacking] + '. ' + closing;
+        $('freeHookSummary').textContent = summary;
+
+        var cards = [
+            { t: '일간 ' + GAN[saju.day.gan] + '(' + GAN_HANJA[saju.day.gan] + ')', d: GAN_DESC[saju.day.gan] },
+            { t: '일지 ' + JI[saju.day.ji] + '(' + JI_HANJA[saju.day.ji] + ')', d: JI_DESC[saju.day.ji] },
+            { t: '오행 균형 · ' + dom.label + ' 과다 / ' + lack.label + ' 부족',
+              d: dom.over + ' ' + lack.fill }
+        ];
+        $('freeReadingCards').innerHTML = cards.map(function (c) {
+            return '<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4 space-y-1.5">' +
+                '<div class="text-xs font-bold text-amber-300">' + c.t + '</div>' +
+                '<p class="text-xs text-gray-300 leading-relaxed">' + c.d + '</p></div>';
+        }).join('');
+
+        // 신청용 메일 본문
+        var body = orderText(name, gender, concern, saju, meta, persona.name);
+        $('mailOrderBtn').href = 'mailto:seongho0022@gmail.com?subject=' +
+            encodeURIComponent('[일월서재] 사주 리포트 신청 - ' + name) +
+            '&body=' + encodeURIComponent(body);
+
+        current = { name: name, gender: gender, concern: concern, persona: persona, saju: saju, meta: meta };
+        icons();
+    }
+
+    function orderText(name, gender, concern, saju, meta, personaName) {
+        var chars = GAN[saju.year.gan] + JI[saju.year.ji] + '년 ' +
+            GAN[saju.month.gan] + JI[saju.month.ji] + '월 ' +
+            GAN[saju.day.gan] + JI[saju.day.ji] + '일' +
+            (saju.hour ? ' ' + GAN[saju.hour.gan] + JI[saju.hour.ji] + '시' : ' (시각 미상)');
+        var oh = saju.ohaeng.map(function (c, i) { return OH_META[i].label + c; }).join(' ');
+        return '[일월서재 사주 리포트 신청]\n' +
+            '이름: ' + name + ' (' + gender + ')\n' +
+            '생년월일: ' + meta.dateStr + ' (양력)' +
+            (meta.hour === null ? ' / 시각 미상' : ' / ' + JI[saju.hour.ji] + '시') + '\n' +
+            '사주: ' + chars + ' · ' + saju.ilju + ' · ' + saju.zodiac + '\n' +
+            '오행: ' + oh + '\n' +
+            '궁금한 것: ' + (concern || '(없음)') + '\n' +
+            '풀이 스타일: ' + (personaName || '기본') + '\n' +
+            '위 사주로 37쪽 정밀 리포트 신청합니다. 금액과 진행 방법을 안내해 주세요.';
+    }
+
+    function handleSubmit(e) {
+        if (e) e.preventDefault();
+        var name = $('userName').value.trim();
+        var genderEl = document.querySelector('input[name="userGender"]:checked');
+        var gender = genderEl ? genderEl.value : '여성';
+        var concern = $('userConcern').value.trim();
+        var meta = sajuOf();
+        if (!name) { showToast('이름을 입력해 주세요.'); $('userName').focus(); return; }
+        if (!meta) {
+            showToast('생년월일을 1900년 이후로 입력해 주세요.');
+            $('userBirthDate').focus();
+            return;
+        }
+        var persona = personas.filter(function (p) { return p.id === selectedPersonaId; })[0] || personas[0];
+        var saju = computeSaju(meta.y, meta.m, meta.d, meta.hour, meta.minute);
+        renderResult(name, gender, concern, persona, saju, meta);
+        $('step1InputSection').classList.add('hidden');
+        $('step2PreviewSection').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        icons();
+    }
+
+    function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy') ? resolve() : reject(); }
+            catch (err) { reject(err); }
+            finally { document.body.removeChild(ta); }
+        });
+    }
+
+    function init() {
+        renderPersonaCards();
+        $('sajuInputForm').addEventListener('submit', handleSubmit);
+        $('backBtn').addEventListener('click', function () {
+            $('step2PreviewSection').classList.add('hidden');
+            $('step1InputSection').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        $('copyOrderBtn').addEventListener('click', function () {
+            if (!current || !current.saju) return;
+            var text = orderText(current.name, current.gender, current.concern, current.saju, current.meta, current.persona.name);
+            copyText(text)
+                .then(function () { showToast('원국 정보를 복사했습니다. 인스타 DM이나 메일로 붙여넣어 보내 주세요.'); })
+                .catch(function () {
+                    var wrap = $('orderTextWrap'), ta = $('orderTextArea');
+                    ta.value = text;
+                    wrap.classList.remove('hidden');
+                    ta.focus();
+                    ta.select();
+                    showToast('아래 칸의 글자를 길게 눌러 복사해 주세요.');
+                });
+        });
+        var dateEl = $('userBirthDate');
+        if (dateEl) dateEl.max = '2100-12-31';
+        icons();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+    </script>
+</body>
+</html>
