@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>일월서재 | 무료 사주 원국 · 정통 만세력</title>
     <meta name="description" content="입춘과 24절기 절입 시각까지 반영한 만세력으로 사주 원국(四柱)과 오행 균형을 무료로 확인하세요. 일월서재.">
+    <!-- 파비콘: 인라인 SVG(금빛 초승달) — 별도 favicon.ico 요청/404 없음 -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d13'/%3E%3Ccircle cx='30' cy='34' r='17' fill='%23f59e0b'/%3E%3Ccircle cx='39' cy='26' r='15' fill='%230b0d13'/%3E%3Ccircle cx='45' cy='46' r='3.2' fill='%23fbbf24'/%3E%3C/svg%3E">
     <!-- Tailwind CSS (CDN: 화면 구성용 스타일. 빌드 CSS로 바꿔 배포하면 더 빠릅니다) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -280,7 +282,7 @@
             </div>
 
             <div class="text-[11px] sm:text-xs text-gray-500 leading-relaxed space-y-1.5 px-1">
-                <p>· 이 사주의 여덟 글자는 입력하신 양력 생년월일과 시진, 절입 시각(한국 표준시)으로 계산한 결과입니다.</p>
+                <p id="charCountNote">· 이 사주의 여덟 글자는 입력하신 양력 생년월일과 시진, 절입 시각(한국 표준시)으로 계산한 결과입니다.</p>
                 <p>· 사주 풀이는 전통 명리학에 근거한 참고 자료이며, 미래를 확정하는 예언이나 의학·투자 판단의 근거가 아닙니다.</p>
                 <p>· 입력한 정보는 서버로 전송되지 않고 이 화면에서만 계산되며, 새로고침하면 사라집니다.</p>
             </div>
@@ -603,6 +605,7 @@ function computeSaju(y, m, d, hour, minute) {
     var current = null;
 
     function $(id) { return document.getElementById(id); }
+    function ohLabel(list) { return list.map(function (k) { return OH_META[k].label; }).join('·'); }
     function icons() { if (window.lucide && window.lucide.createIcons) { window.lucide.createIcons(); } }
 
     function showToast(message) {
@@ -724,7 +727,22 @@ function computeSaju(y, m, d, hour, minute) {
         // 오행
         var counts = saju.ohaeng, total = 0, i;
         for (i = 0; i < 5; i++) total += counts[i];
-        $('dominantOhaengText').textContent = '가장 강한 기운: ' + OH_META[saju.dominant].name;
+        // 동점 처리: 가장 강한/약한 기운이 여러 개면 하나만 단정하지 않고 함께 표기
+        var maxVal = 0, minVal = 99, domList = [], lackList = [];
+        for (i = 0; i < 5; i++) {
+            if (counts[i] > maxVal) maxVal = counts[i];
+            if (counts[i] < minVal) minVal = counts[i];
+        }
+        for (i = 0; i < 5; i++) {
+            if (counts[i] === maxVal) domList.push(i);
+            if (counts[i] === minVal) lackList.push(i);
+        }
+        var domText = ohLabel(domList), lackText = ohLabel(lackList);
+        var domOne = domList.length === 1, lackOne = lackList.length === 1;
+        $('dominantOhaengText').textContent = '가장 강한 기운: ' + domText + (domOne ? '' : ' (동점)');
+        $('charCountNote').textContent = saju.hour
+            ? '· 이 사주의 여덟 글자는 입력하신 양력 생년월일과 시진, 절입 시각(한국 표준시)으로 계산한 결과입니다.'
+            : '· 이 사주의 여섯 글자는 입력하신 양력 생년월일과 절입 시각(한국 표준시)으로 계산한 결과입니다. 시각을 몰라 시주는 비웠습니다.';
         var bars = '';
         for (i = 0; i < 5; i++) {
             var pct = Math.round((counts[i] / total) * 100);
@@ -741,12 +759,13 @@ function computeSaju(y, m, d, hour, minute) {
 
         // 무료 풀이
         var dom = OH_META[saju.dominant], lack = OH_META[saju.lacking];
+        var charWord = saju.hour ? '여덟 글자' : '여섯 글자';
         var intro, closing;
         if (persona.tone === 'halmae') {
-            intro = '어허, ' + name + '아. 네 원국 여덟 글자를 펼쳐 봤구나. 겉으로 보이는 것과 속에 쌓인 결이 꽤 다르단다. 하나씩 짚어 주마.';
+            intro = '어허, ' + name + '아. 네 원국 ' + charWord + '를 펼쳐 봤구나. 겉으로 보이는 것과 속에 쌓인 결이 꽤 다르단다. 하나씩 짚어 주마.';
             closing = '이 결만 알아도 어디서 힘이 빠지는지는 보인다. 나머지 시기와 방향은 아래 리포트에서 달을 짚어 주마.';
         } else if (persona.tone === 'fairy') {
-            intro = name + '님, 기다리셨죠? 원국 여덟 글자를 모두 읽었어요. 생각보다 단단한 사람이라는 게 첫 줄부터 보여요.';
+            intro = name + '님, 기다리셨죠? 원국 ' + charWord + '를 모두 읽었어요. 생각보다 단단한 사람이라는 게 첫 줄부터 보여요.';
             closing = name + '님의 결을 알면 흔들리는 지점이 어디인지도 보여요. 그 지점은 리포트에서 더 자세히 풀어 드릴게요.';
         } else if (persona.tone === 'halmae2') {
             intro = '됐다, ' + name + '아. 군더더기 없이 핵심만 짚어 준다. 잘 봐라.';
@@ -755,16 +774,21 @@ function computeSaju(y, m, d, hour, minute) {
             intro = name + '님의 사주 원국을 만세력으로 세워 보았습니다. 먼저 타고난 결부터 보시죠.';
             closing = '원국의 결을 알면 어디에 힘을 주고 어디를 비워야 하는지가 보입니다. 그 우선순위는 리포트에서 다룹니다.';
         }
+        var domLine = domOne ? DOM_GOOD[saju.dominant]
+            : '강한 기운이 ' + domList.length + '개로 나란해 한 성향으로 단정하기보다 상황에 따라 다른 힘을 꺼내 쓰는 편입니다';
+        var lackLine = lackOne ? LACK_WEAK[saju.lacking]
+            : '약한 기운도 ' + lackList.length + '개가 나란히 얇아, 필요할 때 채울 기운을 골라 보태는 것이 좋습니다';
         var summary = intro + ' ' +
-            '일주는 ' + saju.ilju + '이고, 오행에서는 ' + dom.label + ' 기운이 가장 강하며 ' + lack.label + ' 기운이 가장 약합니다. ' +
-            DOM_GOOD[saju.dominant] + ', 반면 ' + LACK_WEAK[saju.lacking] + '. ' + closing;
+            '일주는 ' + saju.ilju + '이고, 오행에서는 ' + domText + ' 기운이 가장 강하며 ' + lackText + ' 기운이 가장 약합니다. ' +
+            domLine + ', 반면 ' + lackLine + '. ' + closing;
         $('freeHookSummary').textContent = summary;
 
         var cards = [
             { t: '일간 ' + GAN[saju.day.gan] + '(' + GAN_HANJA[saju.day.gan] + ')', d: GAN_DESC[saju.day.gan] },
             { t: '일지 ' + JI[saju.day.ji] + '(' + JI_HANJA[saju.day.ji] + ')', d: JI_DESC[saju.day.ji] },
-            { t: '오행 균형 · ' + dom.label + ' 과다 / ' + lack.label + ' 부족',
-              d: dom.over + ' ' + lack.fill }
+            { t: '오행 균형 · ' + domText + ' 과다 / ' + lackText + ' 부족',
+              d: (domOne ? dom.over : '강한 기운이 ' + domText + ' 나란해 한쪽으로 치우친 결은 덜합니다.') + ' ' +
+                 (lackOne ? lack.fill : '약한 기운도 ' + lackText + ' 함께 얇아, 필요할 때 채울 기운을 하나 골라 보태면 좋습니다.') }
         ];
         $('freeReadingCards').innerHTML = cards.map(function (c) {
             return '<div class="rounded-xl bg-gray-900/80 border border-gray-800 p-4 space-y-1.5">' +
