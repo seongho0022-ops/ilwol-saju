@@ -219,8 +219,7 @@
                 </div>
                 <p id="freeHookSummary" class="text-sm sm:text-base text-gray-200 leading-relaxed"></p>
                 <div id="freeReadingCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-                <p class="text-[11px] text-gray-500 leading-relaxed">
-                    기본 풀이는 원국 여덟 글자(또는 여섯 글자)와 오행 분포에서 바로 읽어낸 요약입니다.
+                <p id="freeReadingBasisNote" class="text-[11px] text-gray-500 leading-relaxed">
                     풀이 스타일에 따라 문장이 달라지고, 계산 결과는 같습니다.
                 </p>
             </div>
@@ -743,6 +742,8 @@ function computeSaju(y, m, d, hour, minute) {
         $('charCountNote').textContent = saju.hour
             ? '· 이 사주의 여덟 글자는 입력하신 양력 생년월일과 시진, 절입 시각(한국 표준시)으로 계산한 결과입니다.'
             : '· 이 사주의 여섯 글자는 입력하신 양력 생년월일과 절입 시각(한국 표준시)으로 계산한 결과입니다. 시각을 몰라 시주는 비웠습니다.';
+        $('freeReadingBasisNote').textContent = '기본 풀이는 원국 ' + (saju.hour ? '여덟 글자' : '여섯 글자(삼주)') +
+            '와 오행 분포에서 바로 읽어낸 요약입니다. 풀이 스타일에 따라 문장이 달라지고, 계산 결과는 같습니다.';
         var bars = '';
         for (i = 0; i < 5; i++) {
             var pct = Math.round((counts[i] / total) * 100);
